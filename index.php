@@ -106,8 +106,8 @@ while ($row = mysqli_fetch_assoc($galeri_query)) {
             <a href="index.php" class="logo">
                 <i class="fa-solid fa-leaf"></i>
                 <div>
-                    <h1>BUMDes<br><span>MANGGIS</span></h1>
-                    <p>Karangasem</p>
+                    <h1 data-kunci="logo_teks_utama">BUMDes<br><span>MANGGIS</span></h1>
+                    <p data-kunci="logo_teks_sub">Karangasem</p>
                 </div>
             </a>
 
@@ -124,7 +124,7 @@ while ($row = mysqli_fetch_assoc($galeri_query)) {
 
                 <div class="nav-item-dropdown hide-on-mobile">
                     <a href="#iconnet" class="nav-item">
-                        <span style="color: navy; font-weight: 600;">ICON</span><span
+                        <span data-kunci="nav_iconnet_1" style="color: navy; font-weight: 600;">ICON</span><span
                             style="color: #088F8F; font-weight: 600;">NET</span>
                         <i class="fa-solid fa-caret-down"
                             style="font-size: 0.8em; margin-left: 5px; color: var(--text-main);"></i>
@@ -281,7 +281,7 @@ while ($row = mysqli_fetch_assoc($galeri_query)) {
                     </div>
 
                     <div class="about-text">
-                        <div class="section-tag">Tentang Kami</div>
+                        <div class="section-tag" data-kunci="tentang_tag">Tentang Kami</div>
                         <h3 class="section-title" data-kunci="tentang_judul"><?= getKonten($conn, 'tentang_judul'); ?>
                         </h3>
 
@@ -303,8 +303,8 @@ while ($row = mysqli_fetch_assoc($galeri_query)) {
         <section class="section-padding products-bg reveal" id="produk">
             <div class="container">
                 <div class="section-header">
-                    <div class="section-tag">Produk Unggulan</div>
-                    <h3 class="section-title">Produk Utama Kami</h3>
+                    <div class="section-tag" data-kunci="produk_tag">Produk Unggulan</div>
+                    <h3 class="section-title" data-kunci="produk_judul">Produk Utama Kami</h3>
                 </div>
                 <div class="products-grid">
 
@@ -386,8 +386,8 @@ while ($row = mysqli_fetch_assoc($galeri_query)) {
         <section class="section-padding products-bg reveal" id="galeri">
             <div class="container">
                 <div class="section-header">
-                    <div class="section-tag">Aktivitas Desa</div>
-                    <h3 class="section-title">Dokumentasi & Galeri Kerja</h3>
+                    <div class="section-tag" data-kunci="galeri_tag">Aktivitas Desa</div>
+                    <h3 class="section-title" data-kunci="galeri_judul">Dokumentasi & Galeri Kerja</h3>
                     <?php if ($is_admin): ?>
                         <div style="margin-top: 20px;">
                             <button onclick="document.getElementById('modalTambahGaleri').classList.add('open')"
@@ -467,7 +467,7 @@ while ($row = mysqli_fetch_assoc($galeri_query)) {
             <div class="container">
 
                 <div class="section-header">
-                    <div class="section-tag">Destinasi Wisata</div>
+                    <div class="section-tag" data-kunci="wisata_tag">Destinasi Wisata</div>
                     <h3 class="section-title" data-kunci="wisata_judul"><?= getKonten($conn, 'wisata_judul'); ?></h3>
                 </div>
 
@@ -487,7 +487,7 @@ while ($row = mysqli_fetch_assoc($galeri_query)) {
                         </div>
 
                         <div class="wisata-info-box">
-                            <h4>Informasi & Daya Tarik</h4>
+                            <h4 data-kunci="wisata_subjudul">Informasi & Daya Tarik</h4>
                             <p data-kunci="wisata_deskripsi"><?= getKonten($conn, 'wisata_deskripsi'); ?></p>
                         </div>
                     </div>

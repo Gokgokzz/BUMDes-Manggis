@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (loaderWrapper) {
             loaderWrapper.classList.add('fade-out');
         }
-        
+
         // Izinkan scroll kembali
         document.body.classList.remove('stop-scrolling');
 
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
         reveals.forEach(element => {
             const elementTop = element.getBoundingClientRect().top;
             const elementVisible = 120;
-            
+
             if (elementTop < windowHeight - elementVisible) {
                 element.classList.add('active');
             }
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function initializeScrollSpy() {
         let currentSectionId = "";
         const isBottom = (window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 20;
-        
+
         if (isBottom) {
             currentSectionId = "kontak";
         } else {
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }
-        
+
         updateActiveNavLink(currentSectionId);
     }
 
@@ -139,8 +139,8 @@ document.addEventListener('DOMContentLoaded', () => {
             item.addEventListener('click', (e) => {
                 // Cegah menu langsung tertutup jika yang diklik adalah tombol dropdown ICONNET
                 if (item.getAttribute('href') === '#iconnet') {
-                    e.preventDefault(); 
-                    return; 
+                    e.preventDefault();
+                    return;
                 }
 
                 navLinks.classList.remove('active');
@@ -207,27 +207,27 @@ document.addEventListener('DOMContentLoaded', () => {
     productCards.forEach(card => {
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left; 
-            const y = e.clientY - rect.top;  
-            
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
-            
-            const rotateX = ((y - centerY) / centerY) * -10; 
+
+            const rotateX = ((y - centerY) / centerY) * -10;
             const rotateY = ((x - centerX) / centerX) * 10;
 
             card.style.transform = `perspective(1000px) translateY(-12px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
-            card.style.transition = 'transform 0.1s ease-out'; 
+            card.style.transition = 'transform 0.1s ease-out';
         });
 
         card.addEventListener('mouseleave', () => {
-            card.style.transform = ''; 
-            card.style.transition = 'transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)'; 
+            card.style.transform = '';
+            card.style.transition = 'transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
         });
     });
 
     const scrollTopBtn = document.getElementById('scrollTopBtn');
-    
+
     // Munculkan tombol saat di-scroll ke bawah lebih dari 400px
     window.addEventListener('scroll', () => {
         if (window.scrollY > 400) {
@@ -250,20 +250,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const dropdownItem = document.querySelector('.nav-item-dropdown');
     const submenuToggle = document.querySelector('.dropdown-sub-toggle');
     const submenuContainer = document.querySelector('.dropdown-submenu-container');
-    
+
     if (dropdownItem) {
         const dropdownLink = dropdownItem.querySelector('a'); // Mengambil teks "ICONNET"
-        
+
         if (dropdownLink) {
             // Event listener saat ICONNET diklik
-            dropdownLink.addEventListener('click', function(e) {
-                e.preventDefault(); 
-                dropdownItem.classList.toggle('tampil'); 
+            dropdownLink.addEventListener('click', function (e) {
+                e.preventDefault();
+                dropdownItem.classList.toggle('tampil');
             });
         }
 
         // Fitur tambahan: Menutup menu secara otomatis jika klik sembarang tempat
-        document.addEventListener('click', function(e) {
+        document.addEventListener('click', function (e) {
             if (!dropdownItem.contains(e.target)) {
                 dropdownItem.classList.remove('tampil');
                 if (submenuContainer) {
@@ -275,11 +275,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Event Klik khusus untuk "Lowongan Pekerjaan"
     if (submenuToggle && submenuContainer) {
-        submenuToggle.addEventListener('click', function(e) {
+        submenuToggle.addEventListener('click', function (e) {
             // Jika dibuka lewat HP (< 768px), tahan navigasi dan jadikan tombol buka/tutup submenu
             if (window.innerWidth <= 768) {
                 e.preventDefault();
-                e.stopPropagation(); 
+                e.stopPropagation();
                 submenuContainer.classList.toggle('tampil-sub');
             }
             // Jika di desktop, biarkan klik berjalan normal menuju form-lowongan.php
@@ -296,14 +296,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (iconnetMobileBtn && iconnetMobileMenu) {
         // Logika membuka tutup menu utama
-        iconnetMobileBtn.addEventListener('click', function(e) {
+        iconnetMobileBtn.addEventListener('click', function (e) {
             e.preventDefault();
             e.stopPropagation(); // Mencegah event klik menjalar ke document
             iconnetMobileMenu.classList.toggle('tampil');
         });
 
         // Menutup menu ICONNET Mobile otomatis jika area sembarang di layar diklik
-        document.addEventListener('click', function(e) {
+        document.addEventListener('click', function (e) {
             if (!iconnetMobileMenu.contains(e.target) && e.target !== iconnetMobileBtn) {
                 iconnetMobileMenu.classList.remove('tampil');
                 if (mobileSubmenu) {
@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Logika membuka tutup sub-menu "Lowongan Pekerjaan" di Mobile
     if (mobileSubmenuToggle && mobileSubmenu) {
-        mobileSubmenuToggle.addEventListener('click', function(e) {
+        mobileSubmenuToggle.addEventListener('click', function (e) {
             e.preventDefault();
             e.stopPropagation();
             mobileSubmenu.classList.toggle('tampil-sub');
@@ -347,8 +347,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     const dot = document.createElement('div');
                     dot.classList.add('gallery-dot');
                     if (i === 0) dot.classList.add('active');
-                    
-                    dot.addEventListener('click', function() {
+
+                    dot.addEventListener('click', function () {
                         goToPage(i);
                     });
 
@@ -393,13 +393,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (prevBtn) {
-            prevBtn.addEventListener('click', function() {
+            prevBtn.addEventListener('click', function () {
                 goToPage(currentPage - 1);
             });
         }
 
         if (nextBtn) {
-            nextBtn.addEventListener('click', function() {
+            nextBtn.addEventListener('click', function () {
                 goToPage(currentPage + 1);
             });
         }

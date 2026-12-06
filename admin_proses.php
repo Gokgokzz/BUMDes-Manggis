@@ -9,35 +9,31 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 
 $aksi = $_POST['aksi'] ?? $_GET['aksi'] ?? '';
 
-// 1. Simpan Teks CMS (termasuk Produk Utama)
 if ($aksi === 'simpan_teks') {
-    $kunci = $_POST['kunci'];
-    $nilai = $_POST['nilai'];
+    $kunci = mysqli_real_escape_string($conn, $_POST['kunci']);
+    $nilai = mysqli_real_escape_string($conn, $_POST['nilai']);
     
-    // Cek apakah kunci sudah ada
     $cek = mysqli_query($conn, "SELECT * FROM konten_web WHERE kunci = '$kunci'");
     if (mysqli_num_rows($cek) > 0) {
-        mysqli_query($conn, "UPDATE konten_web SET isi = '$nilai' WHERE kunci = '$kunci'");
+        mysqli_query($conn, "UPDATE konten_web SET nilai = '$nilai' WHERE kunci = '$kunci'");
     } else {
-        mysqli_query($conn, "INSERT INTO konten_web (kunci, isi) VALUES ('$kunci', '$nilai')");
+        mysqli_query($conn, "INSERT INTO konten_web (kunci, nilai) VALUES ('$kunci', '$nilai')");
     }
     exit();
 }
 
-// 2. Ganti Gambar Umum / Produk Utama / Wisata / Brosur
 if ($aksi === 'ganti_gambar') {
     $kunci = $_POST['kunci'];
     if (isset($_FILES['file_gambar']) && $_FILES['file_gambar']['error'] === 0) {
         $namaFile = time() . '_' . $_FILES['file_gambar']['name'];
         $tmpName = $_FILES['file_gambar']['tmp_name'];
         
-        // Simpan ke root folder utama
         if (move_uploaded_file($tmpName, $namaFile)) {
             $cek = mysqli_query($conn, "SELECT * FROM konten_web WHERE kunci = '$kunci'");
             if (mysqli_num_rows($cek) > 0) {
-                mysqli_query($conn, "UPDATE konten_web SET isi = '$namaFile' WHERE kunci = '$kunci'");
+                mysqli_query($conn, "UPDATE konten_web SET nilai = '$namaFile' WHERE kunci = '$kunci'");
             } else {
-                mysqli_query($conn, "INSERT INTO konten_web (kunci, isi) VALUES ('$kunci', '$namaFile')");
+                mysqli_query($conn, "INSERT INTO konten_web (kunci, nilai) VALUES ('$kunci', '$namaFile')");
             }
         }
     }
@@ -45,14 +41,12 @@ if ($aksi === 'ganti_gambar') {
     exit();
 }
 
-// 3. Tambah Galeri (Disimpan ke folder "galeri/")
 if ($aksi === 'tambah_galeri') {
     $judul = $_POST['judul'];
     if (isset($_FILES['foto_galeri']) && $_FILES['foto_galeri']['error'] === 0) {
         $namaFile = time() . '_' . $_FILES['foto_galeri']['name'];
         $tmpName = $_FILES['foto_galeri']['tmp_name'];
         
-        // Pastikan folder 'galeri' ada, jika belum buat otomatis
         if (!is_dir('galeri')) {
             mkdir('galeri', 0777, true);
         }
@@ -66,7 +60,6 @@ if ($aksi === 'tambah_galeri') {
     exit();
 }
 
-// 4. Edit Galeri
 if ($aksi === 'edit_galeri') {
     $id = $_POST['id'];
     $judul = $_POST['judul'];
@@ -90,11 +83,9 @@ if ($aksi === 'edit_galeri') {
     exit();
 }
 
-// 5. Hapus Galeri (MEMPERBAIKI ERROR LAYAR PUTIH)
 if ($aksi === 'hapus_galeri') {
     $id = $_GET['id'];
     
-    // Ambil data foto untuk menghapus file fisiknya jika perlu
     $q = mysqli_query($conn, "SELECT foto FROM galeri_web WHERE id = '$id'");
     if ($row = mysqli_fetch_assoc($q)) {
         if (file_exists($row['foto'])) {
